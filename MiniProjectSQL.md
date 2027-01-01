@@ -63,3 +63,41 @@ ORDER BY total_produk DESC
 **output**
 - Kategori dengan jumlah produk terbanyak adalah "Intimates"
 
+---
+### Mengenal Pelanggan dan Pesanan
+Tim CRM ingin melihat pelanggan yang melakukan pemesanan. Gabungkan tabel users dan orders untuk menampilkan ID pesanan, status pesanan, tanggal pesanan dibuat, serta nama depan dan nama belakang pelanggan.
+
+```
+SELECT
+  o.order_id,
+  o.status,
+  o.created_at,
+  u.first_name,
+  u.last_name,
+  CONCAT(u.first_name, ' ', u.last_name) as full_name
+FROM bigquery-public-data.thelook_ecommerce.orders as o
+INNER JOIN bigquery-public-data.thelook_ecommerce.users as u
+ON o.user_id = u.id
+```
+
+**output**
+- terdapat 124,656 pelanggan yang melakukan pemesanan
+
+---
+### Analisis Penjualan per Kategori
+Manajer bisnis ingin mengetahui kategori produk dengan nilai penjualan terbesar. Gabungkan tabel order_items dan products, lalu hitung total nilai penjualan berdasarkan kategori. Tampilkan kategori dan total penjualan, kemudian urutkan dari nilai terbesar. Gunakan order_items.sale_price sebagai nilai transaksi per item.
+
+```
+SELECT
+  p.category,
+  SUM(oi.sale_price) AS total_penjualan,
+  COUNT(order_id) AS total_order
+FROM bigquery-public-data.thelook_ecommerce.order_items as oi
+  INNER JOIN bigquery-public-data.thelook_ecommerce.products as p
+  ON oi.product_id = p.id
+GROUP BY p.category
+ORDER BY total_penjualan DESC
+```
+
+**output**
+- Kategori produk Outerwear & Coats memiliki nilai penjualan terbesar, yaitu 130,0981.95
