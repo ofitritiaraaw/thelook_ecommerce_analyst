@@ -76,8 +76,8 @@ SELECT
   u.last_name,
   CONCAT(u.first_name, ' ', u.last_name) as full_name
 FROM bigquery-public-data.thelook_ecommerce.orders as o
-INNER JOIN bigquery-public-data.thelook_ecommerce.users as u
-ON o.user_id = u.id
+  INNER JOIN bigquery-public-data.thelook_ecommerce.users as u
+  ON o.user_id = u.id
 ```
 
 **output**
